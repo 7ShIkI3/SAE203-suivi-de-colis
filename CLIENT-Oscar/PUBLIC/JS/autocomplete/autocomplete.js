@@ -71,11 +71,11 @@ function setupAutocomplete(inputId) {
                 data.forEach(item => {                    // Create a display string based on the search type
                     let display;
                     if (searchType === 'shop') {
-                        // For shops: name (index 1), city (index 3), postal_code (index 4)
-                        display = item[8] + ', ' + item[1] + ' ' + item[6];
+                        // For shops: name (index 2), city (index 8), postal_code (index 9)
+                        display = item[2] + ', ' + item[8] + ' ' + item[9];
                     } else {
-                        // For offices: name (index 1), city (index 5), postal_code (index 4)
-                        display = item[8] + ', ' + item[5] + ' ' + item[4];
+                        // For offices: name (index 3), city (index 8), postal_code (index 7)
+                        display = item[3] + ', ' + item[8] + ' ' + item[7];
                     }                    // Create a list item for each suggestion.
                     const li = document.createElement('li');
                     li.textContent = display; // Set the text content of the list item.
@@ -195,14 +195,14 @@ function outputSelectedData() {
         
         if (startType === 'shop') {
             console.log('🏪 Shop Details:');
-            console.log(`   - Name: ${selectedData.start[8] || 'N/A'}`);
-            console.log(`   - City: ${selectedData.start[1] || 'N/A'}`);
-            console.log(`   - Postal Code: ${selectedData.start[6] || 'N/A'}`);
+            console.log(`   - Name: ${selectedData.start[2] || 'N/A'}`);
+            console.log(`   - City: ${selectedData.start[8] || 'N/A'}`);
+            console.log(`   - Postal Code: ${selectedData.start[9] || 'N/A'}`);
         } else {
             console.log('🏢 Office Details:');
-            console.log(`   - Name: ${selectedData.start[8] || 'N/A'}`);
-            console.log(`   - City: ${selectedData.start[5] || 'N/A'}`);
-            console.log(`   - Postal Code: ${selectedData.start[4] || 'N/A'}`);
+            console.log(`   - Name: ${selectedData.start[3] || 'N/A'}`);
+            console.log(`   - City: ${selectedData.start[8] || 'N/A'}`);
+            console.log(`   - Postal Code: ${selectedData.start[7] || 'N/A'}`);
         }
         console.groupEnd();
     } else {
@@ -217,14 +217,14 @@ function outputSelectedData() {
         
         if (destType === 'shop') {
             console.log('🏪 Shop Details:');
-            console.log(`   - Name: ${selectedData.destination[8] || 'N/A'}`);
-            console.log(`   - City: ${selectedData.destination[1] || 'N/A'}`);
-            console.log(`   - Postal Code: ${selectedData.destination[6] || 'N/A'}`);
+            console.log(`   - Name: ${selectedData.destination[2] || 'N/A'}`);
+            console.log(`   - City: ${selectedData.destination[8] || 'N/A'}`);
+            console.log(`   - Postal Code: ${selectedData.destination[9] || 'N/A'}`);
         } else {
             console.log('🏢 Office Details:');
-            console.log(`   - Name: ${selectedData.destination[8] || 'N/A'}`);
-            console.log(`   - City: ${selectedData.destination[5] || 'N/A'}`);
-            console.log(`   - Postal Code: ${selectedData.destination[4] || 'N/A'}`);
+            console.log(`   - Name: ${selectedData.destination[3] || 'N/A'}`);
+            console.log(`   - City: ${selectedData.destination[8] || 'N/A'}`);
+            console.log(`   - Postal Code: ${selectedData.destination[7] || 'N/A'}`);
         }
         console.groupEnd();
     } else {

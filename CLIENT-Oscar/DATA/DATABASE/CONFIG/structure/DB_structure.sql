@@ -106,7 +106,7 @@ CREATE TABLE "packages" (
   "recipient_client_id" integer NOT NULL,
   "onpackage_sender_name" varchar(100) NOT NULL,
   "onpackage_sender_address" text NOT NULL,
-  "sender_shop_id" integer NOT NULL,
+  "sender_shop_id" integer,
   "onpackage_recipient_name" varchar(100) NOT NULL,
   "onpackage_destination_address" text NOT NULL,
   "weight_kg" decimal(8,3),
